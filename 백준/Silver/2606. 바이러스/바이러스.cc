@@ -4,32 +4,37 @@
 #define ll long long
 using namespace std;
 
-int N,M;
-vector<pair<int,int>> lst;
-vector<bool> is_virus;
+
 
 
 int main() {
-    cin>>N;
-    cin>>M;
-    for (int i=0; i<M;i++){
-        int a,b;
+    int computers, networks;
+    vector<int> adj[104];
+    cin>>computers;
+    cin>>networks;
+    int a,b;
+    for(int i=0; i<networks; i++){
         cin>>a>>b;
-        lst.push_back({a,b});
-        lst.push_back({b,a});
+        adj[a].push_back(b);
+        adj[b].push_back(a);
     }
-    is_virus.resize(unsigned(N+1),false);
+    bool is_virus[104]{};
+    queue<int> q;
+    q.push(1);
     is_virus[1]=true;
-    for (int i=0; i<N; i++){
-        for (int j=0; j<2*M; j++){
-            if (is_virus[lst[j].first]==true){
-                is_virus[lst[j].second] = true;
+    while (!q.empty()){
+        int x = q.front();
+        q.pop();
+        for (int i : adj[x]){
+            if (!is_virus[i]){
+                q.push(i);
+                is_virus[i]=true;
             }
         }
     }
-    int sum = 0;
-    for (int i=1; i<(N+1); i++){
-        if(is_virus[i]){
+    int sum=0;
+    for(int i=0; i<size(is_virus);i++){
+        if (is_virus[i]){
             sum+=1;
         }
     }
